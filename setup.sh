@@ -1,7 +1,7 @@
 #!/bin/zsh
 # =============================================================================
 #  ViewYork Media: Mac-Setup
-#  Version 1.5, Stand 17.11.2026
+#  Version 1.6, Stand 28.11.2026
 #
 #  Richtet einen frisch gestarteten Mac im ViewYork-Standard ein:
 #  Programme, Dock, Finder, aktive Ecken, Screenshots, Scrollrichtung,
@@ -12,7 +12,11 @@
 #    zsh setup.sh                        kompletter Durchlauf
 #    zsh setup.sh --name "VYM-Chrysler"  kompletter Durchlauf, setzt den Gerätenamen
 #    zsh setup.sh --dock                 nur das Dock neu aufbauen (nach der
-#                                        Chrome-Anmeldung, wenn die Web-Apps da sind)
+#                                        Chrome-Anmeldung, wenn die Web-Apps da sind),
+#                                        legt danach den Onboarding-Auftrag für
+#                                        Claude in die Zwischenablage
+#    zsh setup.sh --auftrag              nur den Onboarding-Auftrag erneut in die
+#                                        Zwischenablage legen
 #
 #  Das Skript kann beliebig oft laufen. Bereits Installiertes wird übersprungen.
 #  Es enthält keine Passwörter und meldet niemanden irgendwo an.
@@ -75,8 +79,9 @@ DEVICE_NAME=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --dock) MODE="dock" ;;
+    --auftrag) MODE="auftrag" ;;
     --name) shift; DEVICE_NAME="$1" ;;
-    -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
     *) echo "Unbekannte Option: $1"; exit 1 ;;
   esac
   shift
@@ -128,7 +133,7 @@ dock_add() {
 
 # ----------------------------- Vorprüfungen ----------------------------------
 echo ""
-echo "ViewYork Media Mac-Setup, Version 1.5"
+echo "ViewYork Media Mac-Setup, Version 1.6"
 echo "Start: $(date '+%d.%m.%Y %H:%M') als Benutzer $(whoami)"
 
 if [ "$(uname)" != "Darwin" ]; then
@@ -146,6 +151,56 @@ if [ "$(uname -m)" = "arm64" ]; then
 else
   BREW_PREFIX="/usr/local"
 fi
+
+# ----------------------------- Onboarding-Auftrag ----------------------------
+# Der Auftrag für Claude in Chrome. Er wird hier gepflegt, damit alles an einer
+# Stelle liegt. Das Skript legt ihn in die Zwischenablage, eingefügt wird er
+# von Hand im Claude-Fenster in Chrome.
+onboarding_auftrag() {
+cat <<'AUFTRAG'
+Du richtest das Google-Konto einer neuen Mitarbeiterin oder eines neuen Mitarbeiters von ViewYork Media ein. Arbeite die Punkte der Reihe nach ab.
+
+Regeln: Ändere keine Passwörter und keine Sicherheitseinstellungen, lösche nichts und sende keine Nachrichten. Wenn etwas nicht eindeutig ist oder nicht klappt, rate nicht, sondern überspringe den Punkt und nenne ihn im Abschlussbericht.
+
+1. Gmail (mail.google.com): Stelle über das Zahnrad in den Schnelleinstellungen den Lesebereich auf "Rechts vom Posteingang".
+
+2. Google Kalender (calendar.google.com): Abonniere diese drei Kalender, sofern sie noch nicht in der Kalenderliste stehen: "Allgemeine Termine", "ViewYork - Sperrtermine", "VYM - Termine". Nutze dafür links das Plus bei "Weitere Kalender". Findest Du einen Kalender nicht, melde das im Bericht.
+
+3. Notion (notion.so): Melde Dich mit dem Google-Konto an, tritt dem Arbeitsbereich von ViewYork Media bei, falls er angeboten wird, und prüfe, dass die Startseite lädt.
+
+4. Slack (slack.com): Melde Dich mit dem Google-Konto an und tritt dem Workspace von ViewYork Media bei, falls er angeboten wird.
+
+5. Claude (claude.ai): Öffne die Projekte und pinne alle Projekte an, die mit diesem Konto geteilt sind.
+
+6. Abschlussbericht: Liste auf, was erledigt ist, was Du übersprungen hast und was noch von Hand zu tun ist.
+AUFTRAG
+}
+
+# Legt den Auftrag in die Zwischenablage und sagt deutlich, was damit zu tun ist.
+copy_auftrag() {
+  say_step "Onboarding-Auftrag für Claude"
+  if onboarding_auftrag | LC_ALL=en_US.UTF-8 pbcopy 2>/dev/null; then
+    cat <<'EOF'
+
+  ************************************************************************
+  Der Onboarding-Auftrag liegt jetzt in der Zwischenablage.
+
+  So geht es weiter:
+    1. Chrome öffnen (das Skript holt Chrome gleich nach vorn).
+    2. Oben rechts auf das Claude-Symbol klicken.
+    3. In das Eingabefeld klicken und mit Command und V einfügen.
+    4. Enter drücken. Claude arbeitet die Punkte ab und berichtet am Ende.
+
+  Bis dahin bitte nichts anderes kopieren, sonst ist der Auftrag weg.
+  Falls doch: zsh setup.sh --auftrag legt ihn erneut in die Zwischenablage.
+  ************************************************************************
+
+EOF
+    open -a "Google Chrome" >/dev/null 2>&1
+  else
+    open_item "Onboarding-Auftrag ließ sich nicht in die Zwischenablage legen"
+  fi
+}
 
 # ----------------------------- Dock aufbauen ---------------------------------
 build_dock() {
@@ -191,14 +246,31 @@ build_dock() {
   info "Dock neu gestartet."
 }
 
+if [ "$MODE" = "auftrag" ]; then
+  copy_auftrag
+  exit 0
+fi
+
 if [ "$MODE" = "dock" ]; then
   [ -x "$BREW_PREFIX/bin/brew" ] && eval "$("$BREW_PREFIX/bin/brew" shellenv)"
   build_dock
   say_step "Ergebnis"
   if [ ${#REPORT_OPEN[@]} -gt 0 ]; then
     echo "Noch offen:"; for item in "${REPORT_OPEN[@]}"; do echo "  - $item"; done
+    cat <<'EOF'
+
+Fehlt Gmail im Dock? Das ist bekannt: Chrome legt die Gmail-App nicht von
+selbst als Programm an. So holst Du es nach:
+  1. In Chrome Gmail öffnen (mail.google.com).
+  2. Oben rechts das Menü mit den drei Punkten öffnen, dann
+     "Streamen, speichern und teilen" und "Verknüpfung erstellen".
+  3. "In Fenster öffnen" anhaken und bestätigen.
+  4. Diesen Befehl noch einmal starten: zsh setup.sh --dock
+Der Onboarding-Auftrag für Claude kommt, sobald das Dock vollständig ist.
+EOF
   else
     echo "Dock vollständig."
+    copy_auftrag
   fi
   exit 0
 fi
@@ -408,9 +480,13 @@ Nächste Schritte (Schritt 4 im Ablauf):
   1. Einmal ab- und wieder anmelden, damit Scrollrichtung und Profilbild greifen.
   2. Chrome öffnen und mit dem neuen ViewYork-Konto anmelden.
      Erweiterungen und Google-Web-Apps kommen dann per Richtlinie.
-  3. Dieses Skript mit der Option --dock erneut starten.
-     Dann rücken Gmail, Docs, Tabellen, Präsentationen und Kalender ins Dock.
-  4. Claude öffnen, mit dem neuen Konto anmelden, Onboarding-Auftrag starten.
+  3. In Chrome Gmail öffnen, dann über das Menü mit den drei Punkten
+     "Streamen, speichern und teilen", "Verknüpfung erstellen" wählen
+     und "In Fenster öffnen" anhaken. (Gmail kommt nicht von selbst.)
+  4. Claude-Einladung annehmen und die Claude-Erweiterung in Chrome anmelden.
+  5. Dieses Skript mit der Option --dock erneut starten: zsh setup.sh --dock
+     Dann rücken Gmail, Docs, Tabellen, Präsentationen und Kalender ins Dock,
+     und der Onboarding-Auftrag für Claude liegt in der Zwischenablage.
 
 Von Hand zu erledigen (per Befehl nicht zuverlässig setzbar):
   - Ordner Screenshots in die Finder-Seitenleiste ziehen
