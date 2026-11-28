@@ -32,9 +32,9 @@ Das Skript installiert die Programme und setzt alle Einstellungen. Es fragt ein-
 zsh ~/setup.sh --dock
 ```
 
-Das Skript baut das Dock mit Gmail, Docs, Tabellen, Präsentationen und Kalender fertig. Ist das Dock vollständig, legt es den Onboarding-Auftrag für Claude in die Zwischenablage, holt Chrome nach vorn und zeigt an, was zu tun ist: Claude-Symbol in Chrome anklicken, mit Command und V einfügen, Enter. Claude erledigt dann Gmail-Ansicht, Kalender-Prüfung, Notion, Slack und das Anpinnen der Projekte und berichtet am Ende.
+Das Skript baut das Dock mit Ordio, awork, Gmail, Docs, Tabellen, Präsentationen und Kalender fertig. Dock-Reihenfolge: Claude, Google Drive, Ordio, awork, Notion, Chrome, Safari, Gmail, Slack, Docs, Tabellen, Präsentationen, Kalender, Systemeinstellungen, Programme, App Store. Ist das Dock vollständig, legt es den Onboarding-Auftrag für Claude in die Zwischenablage, holt Chrome nach vorn und zeigt an, was zu tun ist: Claude-Symbol in Chrome anklicken, mit Command und V einfügen, Enter. Claude erledigt dann Gmail-Ansicht, Kalender-Prüfung, Notion, Slack und das Anpinnen der Projekte und berichtet am Ende.
 
-Fehlt noch eine App im Dock, sagt das Skript, was nachzuholen ist. Danach den zweiten Durchlauf einfach wiederholen.
+Fehlt noch eine App im Dock (Gmail, Ordio oder awork), sagt das Skript, was nachzuholen ist: Seite in Chrome öffnen, "Verknüpfung erstellen", als Namen genau Gmail, Ordio bzw. awork eintragen. Danach den zweiten Durchlauf einfach wiederholen.
 
 ## Weitere Befehle
 

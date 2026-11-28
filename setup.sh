@@ -1,7 +1,7 @@
 #!/bin/zsh
 # =============================================================================
 #  ViewYork Media: Mac-Setup
-#  Version 1.7, Stand 28.11.2026
+#  Version 1.8, Stand 28.11.2026
 #
 #  Richtet einen frisch gestarteten Mac im ViewYork-Standard ein:
 #  Programme, Dock, Finder, aktive Ecken, Screenshots, Scrollrichtung,
@@ -133,7 +133,7 @@ dock_add() {
 
 # ----------------------------- Vorprüfungen ----------------------------------
 echo ""
-echo "ViewYork Media Mac-Setup, Version 1.7"
+echo "ViewYork Media Mac-Setup, Version 1.8"
 echo "Start: $(date '+%d.%m.%Y %H:%M') als Benutzer $(whoami)"
 
 if [ "$(uname)" != "Darwin" ]; then
@@ -226,6 +226,8 @@ build_dock() {
   # Feste Reihenfolge des ViewYork-Docks (der Finder steht immer ganz links)
   dock_add "Claude"              "/Applications/Claude.app"
   dock_add "Google Drive"        "/Applications/Google Drive.app"
+  dock_add "Ordio"               "$(find_webapp "Ordio" "Ordio Web App" "viewyorkmedia.ordio.com")"
+  dock_add "awork"               "$(find_webapp "awork" "awork Web App" "olive-excellent-brains.awork.com")"
   dock_add "Notion"              "/Applications/Notion.app"
   dock_add "Chrome"              "/Applications/Google Chrome.app"
   dock_add "Safari"              "/Applications/Safari.app"
@@ -259,14 +261,19 @@ if [ "$MODE" = "dock" ]; then
     echo "Noch offen:"; for item in "${REPORT_OPEN[@]}"; do echo "  - $item"; done
     cat <<'EOF'
 
-Fehlt Gmail im Dock? Das ist bekannt: Chrome legt die Gmail-App nicht von
-selbst als Programm an. So holst Du es nach:
-  1. In Chrome Gmail öffnen (mail.google.com).
+Fehlt Gmail, Ordio oder awork im Dock? Chrome legt manche Web-Apps nicht von
+selbst als Programm an. So holst Du es nach, je fehlender App:
+  1. Die Seite in Chrome öffnen und anmelden:
+       Gmail: mail.google.com
+       Ordio: viewyorkmedia.ordio.com
+       awork: olive-excellent-brains.awork.com
   2. Oben rechts das Menü mit den drei Punkten öffnen, dann
      "Streamen, speichern und teilen" und "Verknüpfung erstellen".
-  3. "In Fenster öffnen" anhaken und bestätigen.
+  3. Als Namen genau Gmail, Ordio bzw. awork eintragen,
+     "In Fenster öffnen" anhaken und bestätigen.
   4. Diesen Befehl noch einmal starten: zsh setup.sh --dock
 Der Onboarding-Auftrag für Claude kommt, sobald das Dock vollständig ist.
+Soll er schon vorher in die Zwischenablage: zsh setup.sh --auftrag
 EOF
   else
     echo "Dock vollständig."
@@ -483,11 +490,14 @@ Nächste Schritte (Schritt 4 im Ablauf):
   3. In Chrome Gmail öffnen, dann über das Menü mit den drei Punkten
      "Streamen, speichern und teilen", "Verknüpfung erstellen" wählen
      und "In Fenster öffnen" anhaken. (Gmail kommt nicht von selbst.)
+     Ordio und awork kommen per Richtlinie; fehlen sie später im Dock,
+     nennt der zweite Durchlauf denselben Handgriff.
   4. Claude-Einladung annehmen und die Claude-Erweiterung in Chrome anmelden.
      Vorher am eigenen Mac die drei Firmenkalender für die neue Person
      freigeben, sonst meldet Claude sie als fehlend.
   5. Dieses Skript mit der Option --dock erneut starten: zsh setup.sh --dock
-     Dann rücken Gmail, Docs, Tabellen, Präsentationen und Kalender ins Dock,
+     Dann rücken Ordio, awork, Gmail, Docs, Tabellen, Präsentationen und
+     Kalender ins Dock,
      und der Onboarding-Auftrag für Claude liegt in der Zwischenablage.
 
 Von Hand zu erledigen (per Befehl nicht zuverlässig setzbar):
