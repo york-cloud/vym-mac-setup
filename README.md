@@ -1,28 +1,50 @@
 # ViewYork Media: Mac-Setup
 
-Richtet einen neuen Mac im ViewYork-Standard ein: Programme, Dock, Finder-Leisten, aktive Ecken, Screenshots (eigener Ordner), Scrollrichtung, Hintergrund- und Profilbild.
+Richtet einen neuen Mac im ViewYork-Standard ein: Programme, Dock, Finder-Leisten, aktive Ecken, Screenshots (eigener Ordner), Scrollrichtung, Hintergrund- und Profilbild. Am Ende übergibt das Skript den Onboarding-Auftrag an Claude in Chrome.
 
-## Start auf dem neuen Mac
+Das Setup besteht aus **zwei Durchläufen**. Dazwischen liegen ein paar Handgriffe in Chrome.
 
-Terminal öffnen und diese Zeile einfügen (Gerätename anpassen):
+## Vorher
+
+- Einrichtungsassistent von macOS durchlaufen, lokales Benutzerkonto der neuen Person anlegen.
+- Am eigenen Mac: Google-Konto in der Organisationseinheit Onboarding-Test anlegen, Keeper- und Claude-Einladung senden, die drei Firmenkalender für die Person freigeben.
+
+## Erster Durchlauf: Mac einrichten
+
+Terminal öffnen und diese Zeile einfügen. Vor dem Start den Gerätenamen am Ende anpassen (Schema `VYM-Gebäude`):
 
 ```
-curl -fsSLo ~/setup.sh https://raw.githubusercontent.com/york-cloud/vym-mac-setup/main/setup.sh && zsh ~/setup.sh --name "VYM-Chrysler"
+curl -fsSLo ~/setup.sh https://raw.githubusercontent.com/york-cloud/vym-mac-setup/main/setup.sh && zsh ~/setup.sh --name VYM-Chrysler
 ```
 
-Nach der Chrome-Anmeldung zuerst Gmail in Chrome öffnen und über das Menü mit den drei Punkten "Streamen, speichern und teilen", "Verknüpfung erstellen" wählen ("In Fenster öffnen" anhaken). Gmail kommt als einzige Web-App nicht von selbst. Dann das Dock vervollständigen:
+Das Skript installiert die Programme und setzt alle Einstellungen. Es fragt ein- bis zweimal nach dem Mac-Passwort und endet mit einem Bericht und der Liste der nächsten Schritte.
+
+## Zwischen den Durchläufen: von Hand
+
+1. Einmal ab- und wieder anmelden (Scrollrichtung und Profilbild greifen dann).
+2. Chrome öffnen und mit dem neuen ViewYork-Konto anmelden. Erweiterungen und Google-Web-Apps kommen per Richtlinie.
+3. Gmail in Chrome öffnen, dann über das Menü mit den drei Punkten "Streamen, speichern und teilen" und "Verknüpfung erstellen" wählen, dabei "In Fenster öffnen" anhaken. Gmail kommt als einzige Web-App nicht von selbst.
+4. Claude-Einladung annehmen und die Claude-Erweiterung in Chrome anmelden.
+
+## Zweiter Durchlauf: Dock und Claude-Auftrag
 
 ```
 zsh ~/setup.sh --dock
 ```
 
-Ist das Dock vollständig, legt das Skript den Onboarding-Auftrag für Claude in die Zwischenablage und sagt, wo er einzufügen ist (Claude-Symbol in Chrome). Den Auftrag erneut holen:
+Das Skript baut das Dock mit Gmail, Docs, Tabellen, Präsentationen und Kalender fertig. Ist das Dock vollständig, legt es den Onboarding-Auftrag für Claude in die Zwischenablage, holt Chrome nach vorn und zeigt an, was zu tun ist: Claude-Symbol in Chrome anklicken, mit Command und V einfügen, Enter. Claude erledigt dann Gmail-Ansicht, Kalender-Prüfung, Notion, Slack und das Anpinnen der Projekte und berichtet am Ende.
+
+Fehlt noch eine App im Dock, sagt das Skript, was nachzuholen ist. Danach den zweiten Durchlauf einfach wiederholen.
+
+## Weitere Befehle
+
+Den Onboarding-Auftrag erneut in die Zwischenablage legen:
 
 ```
 zsh ~/setup.sh --auftrag
 ```
 
-Liegt auf dem Mac noch eine ältere Fassung des Skripts, diese Zeile nutzen. Sie lädt die aktuelle Fassung und startet den Dock-Durchlauf:
+Liegt auf dem Mac noch eine ältere Fassung des Skripts, lädt diese Zeile die aktuelle und startet den zweiten Durchlauf:
 
 ```
 curl -fsSLo ~/setup.sh https://raw.githubusercontent.com/york-cloud/vym-mac-setup/main/setup.sh && zsh ~/setup.sh --dock
@@ -36,7 +58,7 @@ curl -fsSLo ~/setup.sh https://raw.githubusercontent.com/york-cloud/vym-mac-setu
 
 ## Hinweise
 
-- Von Hand bleiben: Ordner Screenshots in die Finder-Seitenleiste ziehen, automatische Helligkeit aus, Widgets, Standardbrowser. Das Skript nennt diese Punkte am Ende.
+- Von Hand bleiben: Ordner Screenshots in die Finder-Seitenleiste ziehen, automatische Helligkeit aus, Widgets, Standardbrowser. Das Skript nennt diese Punkte am Ende des ersten Durchlaufs.
 - Das Skript enthält keine Passwörter und meldet niemanden an.
 - Es kann beliebig oft laufen, bereits Installiertes wird übersprungen.
 - Protokoll auf dem Mac: `~/Library/Logs/vym-mac-setup.log`
