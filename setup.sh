@@ -1,7 +1,7 @@
 #!/bin/zsh
 # =============================================================================
 #  ViewYork Media: Mac-Setup
-#  Version 1.6, Stand 28.11.2026
+#  Version 1.7, Stand 28.11.2026
 #
 #  Richtet einen frisch gestarteten Mac im ViewYork-Standard ein:
 #  Programme, Dock, Finder, aktive Ecken, Screenshots, Scrollrichtung,
@@ -133,7 +133,7 @@ dock_add() {
 
 # ----------------------------- Vorprüfungen ----------------------------------
 echo ""
-echo "ViewYork Media Mac-Setup, Version 1.6"
+echo "ViewYork Media Mac-Setup, Version 1.7"
 echo "Start: $(date '+%d.%m.%Y %H:%M') als Benutzer $(whoami)"
 
 if [ "$(uname)" != "Darwin" ]; then
@@ -164,13 +164,13 @@ Regeln: Ändere keine Passwörter und keine Sicherheitseinstellungen, lösche ni
 
 1. Gmail (mail.google.com): Stelle über das Zahnrad in den Schnelleinstellungen den Lesebereich auf "Rechts vom Posteingang".
 
-2. Google Kalender (calendar.google.com): Abonniere diese drei Kalender, sofern sie noch nicht in der Kalenderliste stehen: "Allgemeine Termine", "ViewYork - Sperrtermine", "VYM - Termine". Nutze dafür links das Plus bei "Weitere Kalender". Findest Du einen Kalender nicht, melde das im Bericht.
+2. Google Kalender (calendar.google.com): Prüfe, ob diese drei Kalender links in der Kalenderliste stehen: "Allgemeine Termine", "ViewYork - Sperrtermine", "VYM - Termine". Sie werden vorab von der Geschäftsführung freigegeben. Steht einer in der Liste, ist aber nicht angehakt, hake ihn an. Fehlt einer, abonniere nichts und suche nicht weiter, sondern melde im Bericht, welcher fehlt.
 
 3. Notion (notion.so): Melde Dich mit dem Google-Konto an, tritt dem Arbeitsbereich von ViewYork Media bei, falls er angeboten wird, und prüfe, dass die Startseite lädt.
 
-4. Slack (slack.com): Melde Dich mit dem Google-Konto an und tritt dem Workspace von ViewYork Media bei, falls er angeboten wird.
+4. Slack (slack.com): Melde Dich mit dem Google-Konto an und tritt dem Workspace "ViewYork intern" bei. Das ist der richtige Workspace der Agentur. Tritt keinem anderen Workspace bei.
 
-5. Claude (claude.ai): Öffne die Projekte und pinne alle Projekte an, die mit diesem Konto geteilt sind.
+5. Claude (claude.ai): Öffne die Projekte. Suche das Projekt "Claudabelle" (für die ganze Organisation freigegeben, es steht nicht unter "Mit dir geteilt") und pinne es an. Pinne außerdem alle Projekte an, die mit diesem Konto geteilt sind.
 
 6. Abschlussbericht: Liste auf, was erledigt ist, was Du übersprungen hast und was noch von Hand zu tun ist.
 AUFTRAG
@@ -484,6 +484,8 @@ Nächste Schritte (Schritt 4 im Ablauf):
      "Streamen, speichern und teilen", "Verknüpfung erstellen" wählen
      und "In Fenster öffnen" anhaken. (Gmail kommt nicht von selbst.)
   4. Claude-Einladung annehmen und die Claude-Erweiterung in Chrome anmelden.
+     Vorher am eigenen Mac die drei Firmenkalender für die neue Person
+     freigeben, sonst meldet Claude sie als fehlend.
   5. Dieses Skript mit der Option --dock erneut starten: zsh setup.sh --dock
      Dann rücken Gmail, Docs, Tabellen, Präsentationen und Kalender ins Dock,
      und der Onboarding-Auftrag für Claude liegt in der Zwischenablage.
